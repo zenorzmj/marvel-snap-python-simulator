@@ -1,0 +1,51 @@
+THREE FRONTS - EDITING GUIDE
+
+Open my_content.py in Notepad. This is the recommended file for custom edits.
+
+ADD A CARD (inside MY_CARDS):
+    ("Comet", 3, 4, "r_compra"),
+    name (up to 7 characters), cost, Power, ability
+
+ADD A LANE (inside MY_LANES):
+    ("Crater", "vulcao", "End of turn: -1 to all cards here."),
+    name (up to 9 characters), lane type, description
+
+EDIT: reuse the name of an existing card or lane and change its values.
+To change the displayed lane text, edit its description. The lane effect comes from its type.
+
+IMPORTANT: Do not start a line with #, keep the comma at the end, use straight quotes,
+and save as UTF-8.
+
+COLORS AND RARITY (automatic):
+  Card name: gray = common, blue = rare, yellow = legendary.
+  Cost is blue (energy) and Power is red.
+  Rarity is calculated by raridade.py using Power and ability value relative to
+  the expected Power for that cost. Cards in my_content.py use the same scale.
+  To force a rarity, add the card name to OVERRIDE with value 0, 1, or 2 in raridade.py.
+  To disable colors, set the NO_COLOR=1 environment variable.
+
+TESTS:
+  python tests.py      tests every ability and lane
+  python simular.py    runs hundreds of bot games and creates BALANCE_REPORT.txt
+  python deck_balance.py 3 20261225    runs a 600-game premade-deck balance check
+
+AVAILABLE ABILITIES:
+  "r_turn7": On Reveal: rewrites this lane: 'This match has 7 turns.'
+  "r_kill_right": On Reveal: destroys the RIGHT lane and all in it.
+  "r_kill_left": On Reveal: destroys the LEFT lane and all in it.
+  "r_kill_sides": On Reveal: destroys LEFT and RIGHT lanes and all in them.
+  "r_kill_two": On Reveal: destroys 2 random lanes (maybe its own).
+  "r_rewrite": On Reveal: erases this lane's text and writes a new one.
+  "": No ability.
+  "desc_volta": If banished from your hand, enters play on your side.
+  "c_sozinha": Ongoing: +3 if it's your only card here.
+  "r_enfraquece": On Reveal: -1 to an enemy card here.
+  "f_cresce": End of turn: gains +1.
+  "d_energia": If destroyed, +2 energy next turn.
+  "movel": Can move once (M) to the LEFT, MIDDLE, or RIGHT lane.
+  "r_compra": On Reveal: draw 1 card.
+  "r_mao": On Reveal: cards in your hand get +1.
+  "m_forte": Move once (M) to another lane. Gains +3 whenever it moves.
+  "r_descarta": On Reveal: banish 1 random card from your hand. Gains +3.
+  "r_frente": On Reveal: +1 to your other cards here.
+  "cresce_morte": Gains +2 whenever a card is destroyed.
